@@ -1336,6 +1336,16 @@ window.GROUPS = [
   "note": "Нужен ваш вход в кабинет (reg.ru и т.п.): пароли клиентов я не ввожу.",
   "cards": [
    {
+    "nick": "Tripwire: нужен вход",
+    "name": "ВАМ: войти в Tripwire (http://45.10.40.120) во вкладке панели, потом написать «вошла»",
+    "status": "30.11 вечер Tripwire разлогинен. Из-за этого ждут: правки бота @internet37, бот для @by_DESIGN_MEBEL_MADE_manager, персонаж бота @sergey_magrit, починка перехода @s1lentrun23, фото в бот @anastasiyakondratyeva, бот @websun_studio, загрузка PDF гайдов (edem-par-sauna, design-mebel-kuhni, ekb-remont-tehniki, xtrueman-llmtech) в Tripwire.",
+    "seen": [],
+    "checks": [
+     "Пароль помощнику не передавать: войдите сами, остальное сделаем"
+    ],
+    "msgs": []
+   },
+   {
     "nick": "@mihailpskov1975",
     "name": "ВАМ: напомнить Михаилу про токен бота, сайт для него готов",
     "status": "27.11 12:42 ему написали про перенос бота на его аккаунт (BotFather /newbot, токен и username в чат) и что сайт отправим после этого. Ответа нет 3 дня. Сайт готов с 27.11: https://murzzsite.github.io/mihail-bankrotstvo/ (200, ref формы 6BWFD9U9KB).",
