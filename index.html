@@ -207,6 +207,8 @@ window.__main=function(){
   var root=document.getElementById('root');
   var KEY='answers1120:';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(KEY+k);if(v===null)localStorage.removeItem(KEY+k);else localStorage.setItem(KEY+k,v)}catch(e){return null}}
+  var SYNC='https://lead-relay.leestygpt.workers.dev/answers/sent';
+  function syncPost(o){try{fetch(SYNC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(function(){})}catch(e){}}
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
   function copy(text,btn){
     var done=function(){var o=btn.dataset.o||btn.textContent;btn.dataset.o=o;btn.textContent='Скопировано ✓';btn.classList.add('done');setTimeout(function(){btn.textContent=o;btn.classList.remove('done')},1600)};
@@ -218,7 +220,7 @@ window.__main=function(){
   function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
   function sentCount(){return +(ls('sent:'+today())||0)}
   var tt;function toast(msg,okLabel,okFn,undoFn,openUrl){var op=document.getElementById('topen');op.style.display=openUrl?'':'none';if(openUrl)op.href=openUrl;var t=document.getElementById('toast'),ok=document.getElementById('tok'),un=document.getElementById('tundo');document.getElementById('tmsg').textContent=msg;ok.style.display=okLabel?'':'none';if(okLabel)ok.textContent=okLabel;un.style.display=undoFn?'':'none';ok.onclick=function(){t.classList.remove('on');if(okFn)okFn()};un.onclick=function(){t.classList.remove('on');if(undoFn)undoFn()};t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},okLabel?7000:5000)}
-  function markSent(el,cid,nick){ls('delcard:'+cid,'1');el.classList.add('gone');ls('sent:'+today(),String(sentCount()+1));apply();toast('Отмечено как отправленное: '+nick,null,null,function(){ls('delcard:'+cid,null);el.classList.remove('gone');ls('sent:'+today(),String(Math.max(0,sentCount()-1)));apply()})}
+  function markSent(el,cid,nick){ls('delcard:'+cid,'1');syncPost({cid:cid,on:true});el.classList.add('gone');ls('sent:'+today(),String(sentCount()+1));apply();toast('Отмечено как отправленное: '+nick,null,null,function(){ls('delcard:'+cid,null);syncPost({cid:cid,on:false});el.classList.remove('gone');ls('sent:'+today(),String(Math.max(0,sentCount()-1)));apply()})}
   function waitTxt(ms){var m=Math.floor(ms/60000);if(m<1)return 'только что';if(m<60)return m+' мин';var h=Math.floor(m/60);if(h<24)return h+' ч'+(m%60?' '+(m%60)+' м':'');var d=Math.floor(h/24);return d+' дн '+(h%24)+' ч'}
   function paintWaits(){var now=Date.now();document.querySelectorAll('.card[data-wait]').forEach(function(c){var w=+c.dataset.wait;if(!w)return;var el=c.querySelector('.tag.wait');if(!el)return;var ms=now-w;el.textContent='ждёт '+waitTxt(ms);el.classList.toggle('hot',ms>3*3600e3);el.classList.toggle('mid',ms>3600e3&&ms<=3*3600e3)})}
   function sumCard(m){
@@ -386,7 +388,7 @@ window.__main=function(){
   var nAll=mkTab('all','Все');
   var tabCounts={};window.GROUPS.forEach(function(g){tabCounts[g.id]=mkTab(g.id,g.chip||g.title)});
   var tpn=mkTab('topics','По темам');var qn=mkTab('quick','Быстрые ответы');qn.textContent=QA.length;
-  document.getElementById('restore').onclick=function(){try{Object.keys(localStorage).filter(function(k){return k.indexOf(KEY+'delcard:')===0||k.indexOf(KEY+'del:')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.reload()};
+  document.getElementById('restore').onclick=function(){syncPost({clearAll:true});try{Object.keys(localStorage).filter(function(k){return k.indexOf(KEY+'delcard:')===0||k.indexOf(KEY+'del:')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.reload()};
   var allOpen=false;
   document.getElementById('toggleall').onclick=function(){allOpen=!allOpen;document.querySelectorAll('.card').forEach(function(c){c.classList.toggle('open',allOpen)});this.textContent=allOpen?'Свернуть все':'Развернуть все';document.querySelectorAll('textarea.edit').forEach(fit)};
   function apply(){
@@ -412,6 +414,11 @@ window.__main=function(){
   }
   document.getElementById('q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();apply();if(q){var v=document.querySelectorAll('.card:not(.hide)');if(v.length===1)v[0].classList.add('open')}});
   apply();
+  // Общие отметки «Отправила» между телефоном и компьютером
+  function pullSent(){try{fetch(SYNC,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){var ids=(d&&d.ids)||{},ch=0;document.querySelectorAll('.card[data-cid]:not(.gone)').forEach(function(c){if(ids[c.dataset.cid]){ls('delcard:'+c.dataset.cid,'1');c.classList.add('gone');ch++}});if(ch)apply()}).catch(function(){})}catch(e){}}
+  pullSent();setInterval(pullSent,60000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)pullSent()});
+  window.addEventListener('focus',pullSent);
   setInterval(paintWaits,60000);
 };
 (function(){
