@@ -413,7 +413,7 @@ window.GROUPS = [
     "msgs": [
      {
       "l": "Порядок",
-      "t": "1. Сначала горячие: @MD_remont (не понял, что делать с картами), @YuryKapustin (когда заявки).\n2. Ответить: @teklly, @DenisAleksandrovichElkin, @Nirmalashakti, @kuznia_yarn, @Mikhailamba.\n3. Отправить готовое: бот @mvv200000, гайд и бот @acbussol, правки гайда @Maslov_brand, сайт @STROISPEZPROEKT после переноса бота.\n4. @Penechko_doctor: ответ и /перенос_бота, потом сайт.\n5. @dymbabenko принял гайд: бот ещё в работе, пока ничего не отправлять."
+      "t": "1. Сначала горячие: @MD_remont (не понял, что делать с картами), @YuryKapustin (когда заявки).\n2. Ответить: @teklly, @Nirmalashakti, @kuznia_yarn, @Mikhailamba.\n3. Отправить готовое: правки гайдов @acbussol и @Maslov_brand, сайт @STROISPEZPROEKT после переноса бота.\n4. @Penechko_doctor: ответ и /перенос_бота, потом сайт.\n5. @dymbabenko принял гайд: бот ещё в работе, пока ничего не отправлять."
      }
     ],
     "checks": []
