@@ -1703,15 +1703,14 @@ window.GROUPS = [
    },
    {
     "nick": "Тебе: порядок на сегодня",
-    "name": "Тебе: порядок на сегодня (08.12, 11:00)",
-    "status": "Тебе: порядок на сегодня (08.12, 11:00)",
+    "name": "Тебе: порядок на сегодня (08.12, 13:55)",
+    "status": "Тебе: порядок на сегодня (08.12, 13:55)",
     "msgs": [
      {
       "l": "Порядок",
-      "t": "1. Горячие: @vbdf555 (и напомнить Володе про счёт), Серега ЕКБ, @NumberOneBOGdan, @internet37.\n2. Принятое: @Psychologof_love, сначала /перенос_бота, потом сайт.\n3. Боты на проверку: @Maslov_brand, @And28Blaga.\n4. Правки готовы: @vesnin_base, Алексей, @Na_ta_li_a9, @julia_broker08.\n5. Дальше @Vlad_i_mir_go, @tvoy_dzen, @YuryKapustin, @evgenmusl.\n6. Подключить боты (карточка в «Действие»), первым ключ ВК Богдана.\n7. @o_anjie, @Andrey4D, @Reestrr не отвечать, это у руководителя."
+      "t": "Сначала горячие в «Отправить»: @vbdf555, Дмитрий @theprivilegeofcomfort, @NumberOneBOGdan, @dronowar, @lazarevichartem, @Maxim_772, @Aleksandr_fitnesonlain, @internet37, @vasilevpr (перенос).\nПотом готовое: @Anasta_Boe, @daugdasogn, @tvoy_dzen, @vzrosleniee, Александра, @DenisAleksandrovichElkin, Виталий (@Rustam_R_S).\n@ElenaDialog: сначала /перенос_бота."
      }
     ],
-    "checks": [],
     "seen": []
    },
    {
