@@ -435,19 +435,22 @@ window.GROUPS = [
   "cards": [
    {
     "nick": "@dymbabenko",
-    "name": "Пока Диме не писать: перенос домена coretech-ru22.ru идёт",
-    "status": "Ждём обновления DNS",
+    "name": "ВАМ: отправить Диме, что сайт открылся на его домене",
+    "status": "ВАМ: отправить Диме, что сайт открылся на его домене",
     "tg": "https://t.me/c/4477873857/22220",
     "waitAt": "2026-12-09T16:34:13.833Z",
     "seen": [
-     "09.12 он ответил, что GetCourse на домене не использует",
-     "DNS-серверы и записи в reg.ru заменены, публичные DNS обновляются до 24 часов"
+     "coretech-ru22.ru открывается по https, проверено 10.12"
     ],
     "checks": [
-     "Сообщение пишем только после того, как сайт откроется на домене: уведомлю карточкой",
-     "Когда откроется, попросить его сменить пароль от reg.ru и пройти идентификацию в Госуслугах, если reg.ru её запросит"
+     "Откройте https://coretech-ru22.ru с телефона перед отправкой"
     ],
-    "msgs": []
+    "msgs": [
+     {
+      "l": "Ответ",
+      "t": "@dymbabenko\nДима, ваш сайт открылся на вашем адресе: https://coretech-ru22.ru Замок защищённого соединения на месте. Посмотрите с телефона и с компьютера.\n\nИ смените, пожалуйста, пароль от reg.ru: он остался в переписке."
+     }
+    ]
    }
   ]
  },
@@ -1252,10 +1255,10 @@ window.GROUPS = [
     "name": "ПО ВАШЕМУ СПИСКУ: где ответ, а где слать нечего",
     "waitAt": "2026-12-10T08:00:00.000Z",
     "seen": [
-     "Ответ уже есть в своей карточке: @acbussol, @director_izumrudium, @Ruslan16101984, @Na_ta_li_a9, Александра, @Maslov_brand, @BoomPwnz, @natasha2222, @PotashevMaxim, @evgenmusl.",
+     "Ответ уже есть в своей карточке: @dymbabenko (сайт открылся), @acbussol, @director_izumrudium, @Ruslan16101984, @Na_ta_li_a9, Александра, @Maslov_brand, @BoomPwnz, @natasha2222, @PotashevMaxim, @evgenmusl.",
      "Слать нечего, последнее слово за нами, ждём клиента: @Weltliebe, @titorka, @plitkaSEM, @by_DESIGN_MEBEL_MADE_manager, @anna_haberkorn, @Nirmalashakti, @NumberOneBOGdan, @NikitaOn, @Hypno_IgorIvanov, @vika_brokerstar, @VVKnyazevv, @I9216888, @lazarevichartem, @pro_svo_expert, @IvanRemizov, @buyvol68, @IldarNavrutdinov, @Olesyasevergina, @freedionis.",
      "Слать нечего, клиент закрыл разговор («спасибо», «понял», «договорились»): @po_vi, @MAKOS_EVENT, @tatiana_080185, @Svetka984, @theprivilegeofcomfort.",
-     "Ждём файл или действие с нашей стороны: @vbdf555 (счёт у Володи), @yrleeeer (акт ждёт согласия руководителя), @dymbabenko (защищённое соединение на домене), @ASDR2680 (откройте её файл: это чек?).",
+     "Ждём файл или действие с нашей стороны: @vbdf555 (счёт у Володи), @yrleeeer (акт ждёт согласия руководителя), @ASDR2680 (откройте её файл: это чек?).",
      "Клиенту пока не пишем, решает руководитель: @Reestrr, @alena_bord."
     ],
     "checks": [],
