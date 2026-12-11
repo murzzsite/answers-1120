@@ -27,6 +27,28 @@ window.GROUPS = [
   "note": "Над каждым сообщением ник клиента. Текст можно править прямо здесь.",
   "cards": [
    {
+    "nick": "@Zelenka13",
+    "name": "СДЕЛАНО: бот Елене Зеленцовой, пройти и отправить",
+    "status": "СДЕЛАНО: бот Елене Зеленцовой, пройти и отправить",
+    "tg": "https://t.me/c/4477873857/25225",
+    "waitAt": "2026-12-11T12:38:00Z",
+    "hot": true,
+    "seen": [
+     "15:38 «Принимаю» по гайду",
+     "Гайд: https://guide-generator.leestygpt.workers.dev/g/zelentsova-bachata"
+    ],
+    "checks": [
+     "Перед отправкой пройдите один путь до конца: кнопка гайда должна отдать PDF",
+     "Для связи в боте телефон и ВК, как в гайде"
+    ],
+    "msgs": [
+     {
+      "l": "Бот на проверку",
+      "t": "Здравствуйте, Елена!\n\nБот готов: https://t.me/trip_wire_super_bot?start=88d5a014aa48\n\nПройдите его до конца, как будто вы клиент. Если где-то что-то не так, напишите где и как лучше, всё одним сообщением, в конце «это всё». Если всё хорошо, напишите «Принимаю», и берёмся за сайт."
+     }
+    ]
+   },
+   {
     "nick": "@Nirmalashakti",
     "name": "ВАМ: ответить Евгении, ролики дошли (обработка за вами)",
     "tg": "https://t.me/c/4477873857/17300",
@@ -613,17 +635,17 @@ window.GROUPS = [
    },
    {
     "nick": "Тебе: порядок на сегодня",
-    "name": "Тебе: порядок на сегодня (11.12, 15:20)",
-    "status": "Тебе: порядок на сегодня (11.12, 15:20)",
+    "name": "Тебе: порядок на сегодня (11.12, 16:50)",
+    "status": "Тебе: порядок на сегодня (11.12, 16:50)",
     "tg": "",
     "waitAt": "",
     "seen": [
-     "11.12 дневной проход 14:40-15:20"
+     "11.12 проход 16:15-16:50"
     ],
     "checks": [
-     "Первыми: @lydmilagoro (оплатила, а мы прислали ссылку ещё раз), @Gers9791, @sergey_magrit (выбрал «Максимум»), @director_izumrudium",
-     "Готово и ждёт отправки: бот Владиславу, сайты Вере, Елене Ковалевой, Ольге (адвокат), акции Александру, сертификат Анасте",
-     "Руками: токены @nenyaklining и @director_izumrudium, договор Максиму Поташеву, счёт Вячеславу после согласия Анастасии"
+     "Первыми: @psitatmax (готова платить 7 500), @sergey_magrit, @Olena_Kova (приняла сайт), @Gers9791, @IvanRemizov",
+     "Готово и ждёт отправки: бот Елене Зеленцовой, сертификаты Виктории (RU и DE), картинка Антону, имя в отзыве Ольге, ФИО Людмилы",
+     "Руками: токены @nenyaklining и @director_izumrudium, 5 роликов Евгении в папку, два счёта после согласия Анастасии"
     ],
     "msgs": []
    },
@@ -1019,13 +1041,13 @@ window.GROUPS = [
   "cards": [
    {
     "nick": "Сводка за 11.12",
-    "name": "Коммуникация и работа за сегодня (на 15:20 МСК)",
-    "status": "Клиенты написали 298 сообщений, менеджер 139. Ждут ответа: 29.",
+    "name": "Коммуникация и работа за сегодня (на 16:50 МСК)",
+    "status": "Клиенты написали 356 сообщений, менеджер 164. Ждут ответа: 25.",
     "checks": [],
     "msgs": [
      {
       "l": "Сводка",
-      "t": "КОММУНИКАЦИЯ СЕГОДНЯ (с 00:00 МСК, на 15:20)\n- Клиенты написали: 298 сообщений в 54 темах Операционки и около 19 в 10 партнёрских чатах.\n- Менеджер ответила: 139 сообщений в 76 темах и около 18 в 13 партнёрских чатах (команды с «/» не считаются).\n- Ждут ответа сейчас: 29 карточек, среднее ожидание 11.4 ч, дольше 3 часов 10, дольше суток 9.\n- Самые громкие чаты (сообщения клиента): Vladislav Mikhailusenko 32, @vzrosleniee 24, @Gers9791 23, Павлов Дмитрий 21, @MD_remont 16, @DenisAleksandrovichElkin 15, @ASDR2680 14.\n\nЗА ВЧЕРА (10.12)\n- Клиенты написали 318 сообщений в 62 темах и 66 в 16 партнёрских чатах\n- Менеджер ответила 215 сообщений в 80 темах и 45 в 20 партнёрских чатах\n- Гайды отправлены: @director_izumrudium, @Zelenka13, @Katusha_znaet, Елена Полищук, @AGROUPDETEKTIVE, @kulkov_km, @Olena_Kova, @Na_ta_li_a9\n- Боты отправлены: @director_izumrudium, @Ruslan16101984, @AGROUPDETEKTIVE, Александра, @kulkov_km, @Olena_Kova, @Na_ta_li_a9\n\nДИНАМИКА К ПРОШЛОЙ НЕДЕЛЕ\nВЧЕРА ЧТ 10.12 ПРОТИВ ЧТ 03.12\n- Ответов менеджера: 215 против 202, ▲ 6%\n- Тем с ответом: 80 против 102, ▼ 22%\n- Сообщений клиентов: 318 против 267, ▲ 19%\n- Медиана ответа: нет данных против нет данных\n- Ответ p90 (9 из 10 быстрее): нет данных против нет данных\n- Ответили за 1 час: нет данных против нет данных\n- Ответили за 3 часа: нет данных против нет данных\nНЕДЕЛЯ ПН 07.12 ПО ЧТ 10.12 ПРОТИВ ПН 30.11 ПО ЧТ 03.12\n- Ответов менеджера: 709 против 535, ▲ 33%\n- Тем с ответом: 330 против 250, ▲ 32%\n- Сообщений клиентов: 1028 против 765, ▲ 34%\n- Медиана ответа: нет данных против нет данных\n- Ответ p90 (9 из 10 быстрее): нет данных против нет данных\n- Ответили за 1 час: нет данных против нет данных\n- Ответили за 3 часа: нет данных против нет данных\n- Скорость ответа за эту неделю посчитана по 0 из 4 дней: у остальных её нет (в записях цикла она не считается).\n\nКОМУ СКОЛЬКО СООБЩЕНИЙ НАПИСАЛА МЕНЕДЖЕР (сегодня)\n@zhdanov_bz - 4 сообщ.\n@Spro0101 - 4 сообщ.\n@vzrosleniee - 4 сообщ.\n@ASDR2680 - 4 сообщ.\n@Maslov_brand - 4 сообщ.\n@Nirmalashakti - 3 сообщ.\n@Zelenka13 - 3 сообщ.\nVladislav Mikhailusenko - 3 сообщ.\n@Gers9791 - 3 сообщ.\n@Weltliebe - 3 сообщ.\nПавлов Дмитрий - 3 сообщ.\n@Elena_Abramova_80 - 3 сообщ.\n@SAVKOVA_VALERIA - 3 сообщ.\n@Yulia972 - 3 сообщ.\nAnna S - 3 сообщ.\n@gonta_artem - 3 сообщ.\n@Aleksandr_fitnesonlain - 3 сообщ.\n@acbussol - 3 сообщ.\n@by_DESIGN_MEBEL_MADE_manager - 3 сообщ.\n\nЧТО ОТПРАВЛЕНО КЛИЕНТАМ СЕГОДНЯ (по ссылкам в чатах)\n- Гайды (первый раз и после правок): 7 шт - @Zelenka13, Vladislav Mikhailusenko, @nenyaklining, @Psycholog_msk_kapitokhina, @SAVKOVA_VALERIA, Anna S, @websun_studio\n- Боты на проверку: 4 шт - @nenyaklining, @Psycholog_msk_kapitokhina, Anna S, @kulkov_km\n- Сайты: 1 шт - @ElenaDialog\n- Материалы по пакетам: отправлено 33 - @Nirmalashakti, @Ol_Lizogub, @MD_remont, @Weltliebe, @liliya_vasilchenko, @pavel_autoprofiasia, @Spro0101, @BoomPwnz, @vzrosleniee, @Yulia972, @ASDR2680, @Anasta_Boe, @zhdanov_bz, @Maslov_brand, @gonta_artem, @julia_broker08, @tvoy_dzen, @dymbabenko, @Aleksandr_fitnesonlain, @Vlad_i_mir_go, @po_vi, @master_prodag_b_to_c, @tonyparadise, @Radomir85, @Pavel_Grekov, @daugdasogn, @UmaHunter, @by_DESIGN_MEBEL_MADE_manager, HolodS, @psy_tarasov, @mv_dmitrievich, @DenisAleksandrovichElkin, @Urban_Duck\n\nРАБОТА ЗА ДЕНЬ (что сделано)\nГАЙДЫ\n- Сделано с нуля, свой дизайн: 3 шт - @Psycholog_msk_kapitokhina, @evgenmusl, @SAVKOVA_VALERIA\n- Подготовлено из генератора: 0\n- Правки в готовых гайдах: 9 правок в 6 проектах - Vladislav Mikhailusenko (2), @Zelenka13 (3), @nenyaklining (1), @Psycholog_msk_kapitokhina (1), Анна S (Мария) (1), @VeraShparadovskaya (1)\nБОТЫ\n- Создано: 2 шт - @Psycholog_msk_kapitokhina, Vladislav Mikhailusenko\n- Скорректировано: 3 шт - @nenyaklining, @kulkov_km, Анна S (Мария)\nСАЙТЫ\n- Собрано с нуля: 2 шт - @nenyaklining, Vladislav Mikhailusenko\n- Правки по просьбам клиентов: 14 шт - @Radomir85, @Weltliebe, @semenovapoly, @ElenaDialog, Александра, Павлов Дмитрий, @sergey_magrit, @pikarev, @Gers9791, @MD_remont, @VeraShparadovskaya, @Olena_Kova, @suddelo63, @Anasta_Boe\n- SEO-настройка: 5 шт - @Amayashadow, @Elena_Abramova_80, @ASDR2680, @vasilevpr, @lydmilagoro\n- Материалы по оплаченным пакетам: 11 шт - @Urban_Duck, @vikalucky20, @Maslov_brand, @Nirmalashakti, @Yulia972, @DenisAleksandrovichElkin, @ASDR2680, @pavel_autoprofiasia, @Anasta_Boe, @Ol_Lizogub, @vasilevpr\nПРОЧЕЕ\n- Страницы проектов клиентов: 1 - @Gers9791\n- Расшифровано голосовых: 3 - Vladislav Mikhailusenko, @MAKOS_EVENT, @Maslov_brand\n- @Amayashadow: следующая статья блога нужна до 18.12\n- @acbussol: быстрый черновик\n- @DenisAleksandrovichElkin: быстрый черновик\n- @Nirmalashakti: быстрый черновик\n- @Spro0101: быстрый черновик\n- @I9216888: быстрый черновик\n- @vzrosleniee: быстрый черновик\n- @ASDR2680: быстрый черновик\n- @Yulia972: быстрый черновик\n\nНЕ СДЕЛАНО\n- Боты @nenyaklining и @director_izumrudium ждут ввода токена (человек)\n- Счёт Вячеславу собран, файл не отправлен: нужен номер договора и согласие Анастасии\n- Распаковка @PotashevMaxim не собрана (идёт спор по акту)\n- urist-34.ru: https ещё выпускается\n- Письмо с формы @Gers9791 не проверено, ждём его пробную заявку"
+      "t": "КОММУНИКАЦИЯ СЕГОДНЯ (с 00:00 МСК, на 16:50)\n- Клиенты написали: 356 сообщений в 56 темах Операционки и около 39 в 14 партнёрских чатах.\n- Менеджер ответила: 164 сообщений в 78 темах и около 20 в 13 партнёрских чатах (команды с «/» не считаются).\n- Ждут ответа сейчас: 25 карточек, среднее ожидание 13.4 ч, дольше 3 часов 10, дольше суток 9.\n- Самые громкие чаты (сообщения клиента): Vladislav Mikhailusenko 33, @Gers9791 28, @vzrosleniee 27, @Nirmalashakti 23, Павлов Дмитрий 21, @MD_remont 16.\n\nЗА ВЧЕРА (10.12)\n- Клиенты написали 318 сообщений в 62 темах и 66 в 16 партнёрских чатах\n- Менеджер ответила 215 сообщений в 80 темах и 45 в 20 партнёрских чатах\n- Гайды отправлены: @director_izumrudium, @Zelenka13, @Katusha_znaet, Елена Полищук, @AGROUPDETEKTIVE, @kulkov_km, @Olena_Kova, @Na_ta_li_a9\n- Боты отправлены: @director_izumrudium, @Ruslan16101984, @AGROUPDETEKTIVE, Александра, @kulkov_km, @Olena_Kova, @Na_ta_li_a9\n\nДИНАМИКА К ПРОШЛОЙ НЕДЕЛЕ\nВЧЕРА ЧТ 10.12 ПРОТИВ ЧТ 03.12\n- Ответов менеджера: 215 против 202, ▲ 6%\n- Тем с ответом: 80 против 102, ▼ 22%\n- Сообщений клиентов: 318 против 267, ▲ 19%\n- Медиана ответа: нет данных против нет данных\n- Ответ p90 (9 из 10 быстрее): нет данных против нет данных\n- Ответили за 1 час: нет данных против нет данных\n- Ответили за 3 часа: нет данных против нет данных\nНЕДЕЛЯ ПН 07.12 ПО ЧТ 10.12 ПРОТИВ ПН 30.11 ПО ЧТ 03.12\n- Ответов менеджера: 709 против 535, ▲ 33%\n- Тем с ответом: 330 против 250, ▲ 32%\n- Сообщений клиентов: 1028 против 765, ▲ 34%\n- Медиана ответа: нет данных против нет данных\n- Ответ p90 (9 из 10 быстрее): нет данных против нет данных\n- Ответили за 1 час: нет данных против нет данных\n- Ответили за 3 часа: нет данных против нет данных\n- Скорость ответа за эту неделю посчитана по 0 из 4 дней: у остальных её нет (в записях цикла она не считается).\n\nКОМУ СКОЛЬКО СООБЩЕНИЙ НАПИСАЛА МЕНЕДЖЕР (сегодня)\n@Spro0101 - 5 сообщ.\n@ASDR2680 - 5 сообщ.\n@lydmilagoro - 4 сообщ.\n@Nirmalashakti - 4 сообщ.\n@Weltliebe - 4 сообщ.\n@Zelenka13 - 4 сообщ.\n@Gers9791 - 4 сообщ.\nVladislav Mikhailusenko - 4 сообщ.\n@Yulia972 - 4 сообщ.\n@vzrosleniee - 4 сообщ.\n@zhdanov_bz - 4 сообщ.\n@Maslov_brand - 4 сообщ.\n\nЧТО ОТПРАВЛЕНО КЛИЕНТАМ СЕГОДНЯ (по ссылкам в чатах)\n- Гайды (первый раз и после правок): 7 шт - @Zelenka13, Vladislav Mikhailusenko, @nenyaklining, @Psycholog_msk_kapitokhina, @SAVKOVA_VALERIA, Anna S, @websun_studio\n- Боты на проверку: 5 шт - @nenyaklining, Vladislav Mikhailusenko, @Psycholog_msk_kapitokhina, Anna S, @kulkov_km\n- Сайты: 2 шт - @Olena_Kova, @ElenaDialog\n- Материалы по пакетам: отправлено 33 - @Nirmalashakti, @Ol_Lizogub, @MD_remont, @Weltliebe, @liliya_vasilchenko, @pavel_autoprofiasia, @Spro0101, @BoomPwnz, @vzrosleniee, @Yulia972, @ASDR2680, @Anasta_Boe, @zhdanov_bz, @Maslov_brand, @gonta_artem, @julia_broker08, @tvoy_dzen, @dymbabenko, @Aleksandr_fitnesonlain, @Vlad_i_mir_go, @po_vi, @master_prodag_b_to_c, @tonyparadise, @Radomir85, @Pavel_Grekov, @daugdasogn, @UmaHunter, @by_DESIGN_MEBEL_MADE_manager, HolodS, @psy_tarasov, @mv_dmitrievich, @DenisAleksandrovichElkin, @Urban_Duck\n\nРАБОТА ЗА ДЕНЬ (что сделано)\nГАЙДЫ\n- Сделано с нуля, свой дизайн: 3 шт - @Psycholog_msk_kapitokhina, @evgenmusl, @SAVKOVA_VALERIA\n- Подготовлено из генератора: 0\n- Правки в готовых гайдах: 9 правок в 6 проектах - Vladislav Mikhailusenko (2), @Zelenka13 (3), @nenyaklining (1), @Psycholog_msk_kapitokhina (1), Анна S (Мария) (1), @VeraShparadovskaya (1)\nБОТЫ\n- Создано: 3 шт - @Psycholog_msk_kapitokhina, Vladislav Mikhailusenko, @Zelenka13\n- Скорректировано: 3 шт - @nenyaklining, @kulkov_km, Анна S (Мария)\nСАЙТЫ\n- Собрано с нуля: 2 шт - @nenyaklining, Vladislav Mikhailusenko\n- Правки по просьбам клиентов: 15 шт - @Radomir85, @Weltliebe, @semenovapoly, @ElenaDialog, Александра, Павлов Дмитрий, @sergey_magrit, @pikarev, @Gers9791, @MD_remont, @VeraShparadovskaya, @Olena_Kova, @suddelo63, @Anasta_Boe, @lydmilagoro\n- SEO-настройка: 5 шт - @Amayashadow, @Elena_Abramova_80, @ASDR2680, @vasilevpr, @lydmilagoro\n- Материалы по оплаченным пакетам: 13 шт - @Urban_Duck, @vikalucky20, @Maslov_brand, @Nirmalashakti, @Yulia972, @DenisAleksandrovichElkin, @ASDR2680, @pavel_autoprofiasia, @Anasta_Boe, @Ol_Lizogub, @vasilevpr, @Weltliebe, @tonyparadise\nПРОЧЕЕ\n- Страницы проектов клиентов: 1 - @Gers9791\n- Расшифровано голосовых: 3 - Vladislav Mikhailusenko, @MAKOS_EVENT, @Maslov_brand\n- @Amayashadow: следующая статья блога нужна до 18.12\n- @acbussol: быстрый черновик\n- @DenisAleksandrovichElkin: быстрый черновик\n- @Nirmalashakti: быстрый черновик\n- @Spro0101: быстрый черновик\n- @I9216888: быстрый черновик\n- @vzrosleniee: быстрый черновик\n- @ASDR2680: быстрый черновик\n- @Yulia972: быстрый черновик\n- @VVKnyazevv: быстрый черновик\n- @Gers9791: быстрый черновик\n- @Ol_Lizogub: быстрый черновик\n- @sergey_magrit: счёт 1112-4\n\nНЕ СДЕЛАНО\n- Боты @nenyaklining и @director_izumrudium ждут ввода токена (человек)\n- 5 роликов @Nirmalashakti: нужно сохранить файлы из темы\n- Счета @vyacheslav2511 и @sergey_magrit не отправлены: нужно согласие Анастасии\n- ФИО и ИНН @Olena_Kova из договора на сайт не внесены\n- Сайт @psitatmax: проверить, делали ли\n- urist-34.ru: https не выпущен"
      }
     ]
    }
