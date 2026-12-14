@@ -1256,14 +1256,15 @@ window.GROUPS = [
    {
     "nick": "Тебе: порядок на сегодня",
     "name": "Тебе: порядок на сегодня (14.12, понедельник)",
-    "status": "Обновлено в 07:30 МСК.",
+    "status": "Обновлено в 09:00 МСК.",
     "checks": [
      "1. Деньги: найти в ЮKassa два платежа @pavel_autoprofiasia; предложить пакет @nenyaklining (он ждёт)",
-     "2. Отдать сайт: @Ruslan16101984",
-     "3. Ждут токен бота: @Katusha_znaet, @kulkov_km, @Psycholog_msk_kapitokhina",
-     "4. Коротко: @director_izumrudium (вопрос про видео), @KristyRyabukha27, исходник @master_prodag_b_to_c",
-     "5. Переносы: psy-reshenie.ru (reg.ru) и madwebmarketing.ru (Beget)",
-     "6. «Руководителю»: @suddelo63 и @yablochkinaSveta, без решения не отправлять"
+     "2. Горячие: @Rustam_R_S (одна команда), @yrleeeer (акт), @Na_ta_li_a9 (перенос бота), @plitkaSEM (записи для домена)",
+     "3. Отдать сайт: @Ruslan16101984",
+     "4. Ждут токен бота: @Katusha_znaet, @kulkov_km, @Psycholog_msk_kapitokhina, @Na_ta_li_a9",
+     "5. Коротко: @evgenmusl, @proninat, @director_izumrudium, @KristyRyabukha27, @Yulia972, исходник @master_prodag_b_to_c",
+     "6. Переносы: psy-reshenie.ru (reg.ru) и madwebmarketing.ru (Beget)",
+     "7. Возвраты и претензии: без решения руководителя не отправлять"
     ],
     "msgs": []
    },
