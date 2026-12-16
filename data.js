@@ -963,12 +963,12 @@ window.GROUPS = [
    {
     "nick": "Тебе: порядок на сегодня",
     "name": "Тебе: порядок на сегодня (16.12, среда)",
-    "status": "Обновлено 16.12 10:45 МСК",
+    "status": "Обновлено 16.12 13:50 МСК",
     "checks": [
-     "Сначала: @anna_haberkorn, @IvanRemizov, @AGROUPDETEKTIVE, @director_izumrudium",
-     "Потом: @ramonpicturies (принял сайт, пакеты), @alena_bord, @julia_broker08, @Gleb_Polonsky",
-     "Ждут давно: @sergey_magrit, @buyvol68",
-     "Сначала проверить на бирже, потом писать: @EvaLiev"
+     "Сначала: @SAVKOVA_VALERIA, @acbussol, @AlexeyUt (акт от самозанятой ещё не сделан)",
+     "Готовое к отправке: бот @kriskro1, гайд @pavelpopovjob, сайты @AGROUPDETEKTIVE и Виктории Ореховой",
+     "Горячие по чистке: @director_izumrudium, @DinaDaylatshevna, @mvv200000",
+     "Проверить на бирже: акт @NikitaOn, Распаковка @acbussol"
     ],
     "msgs": [],
     "seen": []
