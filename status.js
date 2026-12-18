@@ -1,1 +1,1 @@
-window.STATUS = {"telegram":{"at":"2026-12-18T08:44:26.887Z","ok":true},"tripwire":{"at":"2026-12-18T08:44:26.887Z","ok":true},"run":"2026-12-18T08:44:26.887Z"};
+window.STATUS = {"telegram":{"at":"2026-12-18T09:10:28.014Z","ok":true},"tripwire":{"at":"2026-12-18T09:10:28.014Z","ok":true},"run":"2026-12-18T09:10:28.014Z"};
