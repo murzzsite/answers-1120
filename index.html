@@ -89,6 +89,7 @@ section[data-g="g_guides"]{--gc:var(--g-guides)}section[data-g="g_sites"],sectio
 .nickrow .nick,.nickrow .name{display:none}
 .status{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
 .status b{color:var(--ink);font-weight:600}
+.nosend{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line2);border-left:4px solid var(--warn);border-radius:11px;background:var(--surface2);color:var(--ink2);font-size:14px;line-height:1.55;overflow-wrap:anywhere}.nosend b{display:block;color:var(--ink);margin-bottom:5px}.nosend p{margin:0}.tag.pending{background:var(--warnsoft);color:var(--warn)}.tag.completed{background:var(--oksoft);color:var(--ok)}.trow .tstate{grid-column:1/-1;color:var(--ink2);font-size:13px;overflow-wrap:anywhere;margin:3px 0}
 .checks{margin:12px 0 0;padding:11px 14px 11px 30px;background:var(--warnsoft);color:var(--warn);border-radius:12px;font-size:14px;list-style:disc}
 .checks li{margin:4px 0}
 .ov{margin:12px 0 0;padding:11px 14px;background:var(--oksoft);color:#14532d;border-radius:12px;font-size:14px}
@@ -176,7 +177,7 @@ section[data-g="g_guides"]{--gc:var(--g-guides)}section[data-g="g_sites"],sectio
   .chead{padding:11px 10px 11px 15px;min-height:56px}
   .cbody{padding:2px 12px 14px}
   .btn.qc{padding:8px 11px;font-size:13px}
-  .cmeta .tag:not(.wait):not(.w):not(.b):not(.g){display:none}
+  .cmeta .tag:not(.wait):not(.w):not(.b):not(.g):not(.pending):not(.completed){display:none}
   .cmeta{flex-wrap:wrap;row-gap:3px}
   .cmeta .nm{flex:1 1 100%;order:2}
   .cright{gap:6px}
@@ -239,6 +240,10 @@ window.__main=function(){
     });
     return wrap;
   }
+  function emptyState(c){
+    if(c.hold&&c.hold.label)return c.hold;
+    return {label:'Нет текста к отправке',detail:c.status?'Смотрите ситуацию и дальнейшие действия ниже.':'Нужно уточнить текущую задачу клиента.'};
+  }
   window.GROUPS.forEach(function(g){
     var sec=mk('section','grp');sec.dataset.g=g.id;
     var gh=mk('div','gh');gh.appendChild(mk('span','bar'));gh.appendChild(mk('h2',null,g.title));gh.appendChild(mk('span','cnt','0'));sec.appendChild(gh);
@@ -290,6 +295,9 @@ window.__main=function(){
         mb.appendChild(bs);mb.appendChild(br);mb.appendChild(bd);box.appendChild(mb);el.appendChild(box);
         setTimeout(function(){fit(ta)},0);
       });
+      if(g.id!=='g_summary'&&!el.querySelector(':scope > .msg')){
+        var pending=emptyState(c);var nb=mk('div','nosend');nb.appendChild(mk('b',null,pending.label));nb.appendChild(mk('p',null,pending.detail));el.appendChild(nb);dc.remove();
+      }
       if(g.id!=='g_summary'){
         var det=mk('details','more');det.appendChild(mk('summary',null,'Подробнее для себя (необязательно)'));
         ['internalnote','status','links','seen','checks','ov','rwbanner'].forEach(function(k){[].slice.call(el.querySelectorAll(':scope > .'+k)).forEach(function(x){if(k!=='rwbanner')det.appendChild(x)})});
@@ -305,13 +313,15 @@ window.__main=function(){
       var ms=(c.msgs||[]).length;
       if(g.id==='g_boss')meta.appendChild(mk('span','tag b','руководителю'));
       if(c.stage)meta.appendChild(mk('span','tag g',c.stage));
-      if(ms&&g.id!=='g_summary')meta.appendChild(mk('span','tag','✉ '+ms));
+      var hasAnswer=!!body.querySelector('textarea.edit');
+      if(g.id!=='g_summary'&&hasAnswer)meta.appendChild(mk('span','tag','✉ '+sendList.length));
+      if(g.id!=='g_summary'&&!hasAnswer){var state=emptyState(c);meta.appendChild(mk('span','tag '+(state.done?'completed':'pending'),state.label));}
       if((c.msgs||[]).some(function(m){return /^Дополнительно от нас/.test(m.l)}))meta.appendChild(mk('span','tag g','+ доп. от нас'));
       if(c.waitAt)meta.insertBefore(mk('span','tag wait','…'),meta.firstChild);
       if(c.hot)meta.insertBefore(mk('span','tag hotl','🔥 горячий'),meta.firstChild);
       meta.appendChild(mk('span','nm',nm));head.appendChild(meta);
       var cr=mk('div','cright');
-      if(g.id!=='g_summary'){var qb=mk('button','btn qc','Копировать');qb.onclick=function(e){e.stopPropagation();var t=body.querySelector('textarea.edit');if(t){copy(t.value,qb);toast('Скопировано. Отправили клиенту?','✓ Отправила',function(){markSent(el,cid,c.nick)},null,c.tg)}};cr.appendChild(qb)}
+      if(g.id!=='g_summary'&&hasAnswer){var qb=mk('button','btn qc','Копировать');qb.onclick=function(e){e.stopPropagation();var t=body.querySelector('textarea.edit');if(t){copy(t.value,qb);toast('Скопировано. Отправили клиенту?','✓ Отправила',function(){markSent(el,cid,c.nick)},null,c.tg)}};cr.appendChild(qb)}
       if(c.tg){var hl=mk('a','btn sm lnkb sq','↗');hl.href=c.tg;hl.target='_blank';hl.rel='noopener';hl.title='Открыть чат клиента';hl.onclick=function(e){e.stopPropagation()};cr.insertBefore(hl,cr.firstChild)}
       cr.appendChild(mk('span','chev'));head.appendChild(cr);
       head.onclick=function(){el.classList.toggle('open');if(el.classList.contains('open'))body.querySelectorAll('textarea.edit').forEach(fit)};
@@ -379,6 +389,7 @@ window.__main=function(){
         if(c.tg){var hl=mk('a','btn sm lnkb sq','↗');hl.href=c.tg;hl.target='_blank';hl.rel='noopener';hl.title='Открыть чат клиента';tr.appendChild(hl)}
         var ta=el.querySelector('textarea.edit');
         if(ta){var cb=mk('button','btn qc','Копировать');cb.onclick=function(){copy(ta.value,cb);toast('Скопировано. Отправили клиенту?','✓ Отправила',function(){markSent(el,el.dataset.cid,c.nick)},null,c.tg)};tr.appendChild(cb)}
+        if(!ta){var state=emptyState(c);row.appendChild(mk('div','tstate',state.label+' · '+state.detail));}
         row.appendChild(tr);grp.appendChild(row)});
       tsec.appendChild(grp)});
     if(!cnt)tsec.appendChild(mk('p','qhint','Нет карточек'));
