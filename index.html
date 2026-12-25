@@ -222,8 +222,21 @@ window.__main=function(){
   function sentCount(){return +(ls('sent:'+today())||0)}
   var tt;function toast(msg,okLabel,okFn,undoFn,openUrl){var op=document.getElementById('topen');op.style.display=openUrl?'':'none';if(openUrl)op.href=openUrl;var t=document.getElementById('toast'),ok=document.getElementById('tok'),un=document.getElementById('tundo');document.getElementById('tmsg').textContent=msg;ok.style.display=okLabel?'':'none';if(okLabel)ok.textContent=okLabel;un.style.display=undoFn?'':'none';ok.onclick=function(){t.classList.remove('on');if(okFn)okFn()};un.onclick=function(){t.classList.remove('on');if(undoFn)undoFn()};t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},okLabel?7000:5000)}
   function markSent(el,cid,nick){ls('delcard:'+cid,'1');syncPost({cid:cid,on:true});el.classList.add('gone');ls('sent:'+today(),String(sentCount()+1));apply();toast('Отмечено как отправленное: '+nick,null,null,function(){ls('delcard:'+cid,null);syncPost({cid:cid,on:false});el.classList.remove('gone');ls('sent:'+today(),String(Math.max(0,sentCount()-1)));apply()})}
+  var WAIT_LIMIT_MINUTES=30;
+  var WAIT_LIMIT_MS=WAIT_LIMIT_MINUTES*60000;
   function waitTxt(ms){var m=Math.floor(ms/60000);if(m<1)return 'только что';if(m<60)return m+' мин';var h=Math.floor(m/60);if(h<24)return h+' ч'+(m%60?' '+(m%60)+' м':'');var d=Math.floor(h/24);return d+' дн '+(h%24)+' ч'}
-  function paintWaits(){var now=Date.now();document.querySelectorAll('.card[data-wait]').forEach(function(c){var w=+c.dataset.wait;if(!w)return;var el=c.querySelector('.tag.wait');if(!el)return;var ms=now-w;el.textContent='ждёт '+waitTxt(ms);el.classList.toggle('hot',ms>3*3600e3);el.classList.toggle('mid',ms>3600e3&&ms<=3*3600e3)})}
+  function paintWait(el,ms){
+    el.textContent='ждёт '+waitTxt(ms);
+    el.classList.toggle('hot',ms>=WAIT_LIMIT_MS);
+    el.classList.toggle('mid',ms>=WAIT_LIMIT_MS/2&&ms<WAIT_LIMIT_MS);
+  }
+  function paintWaits(){
+    var now=Date.now();
+    document.querySelectorAll('.card[data-wait]').forEach(function(c){
+      var waitAt=+c.dataset.wait,el=c.querySelector('.tag.wait');
+      if(waitAt&&el)paintWait(el,now-waitAt);
+    });
+  }
   function sumCard(m){
     var wrap=mk('div','sum');var lines=m.t.split(String.fromCharCode(10));
     var rows=[];
@@ -394,7 +407,13 @@ window.__main=function(){
       tsec.appendChild(grp)});
     if(!cnt)tsec.appendChild(mk('p','qhint','Нет карточек'));
     paintWaits2();return cnt};
-  function paintWaits2(){var now=Date.now();tsec.querySelectorAll('.tag.wait[data-wait]').forEach(function(el){var ms=now-(+el.dataset.wait);el.textContent='ждёт '+waitTxt(ms);el.classList.toggle('hot',ms>3*3600e3);el.classList.toggle('mid',ms>3600e3&&ms<=3*3600e3)})}
+  function paintWaits2(){
+    var now=Date.now();
+    tsec.querySelectorAll('.tag.wait[data-wait]').forEach(function(el){
+      var waitAt=+el.dataset.wait;
+      if(waitAt)paintWait(el,now-waitAt);
+    });
+  }
   function mkTab(id,label){var b=mk('button','tab'+(id==='all'?' on':''));b.dataset.f=id;b.appendChild(document.createTextNode(label));var n=mk('b',null,'0');b.appendChild(n);b.onclick=function(){tabs.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});b.classList.add('on');f=id;apply();window.scrollTo({top:0,behavior:'smooth'})};tabs.appendChild(b);return n}
   var nAll=mkTab('all','Все');
   var tabCounts={};window.GROUPS.forEach(function(g){tabCounts[g.id]=mkTab(g.id,g.chip||g.title)});
@@ -402,6 +421,18 @@ window.__main=function(){
   document.getElementById('restore').onclick=function(){syncPost({clearAll:true});try{Object.keys(localStorage).filter(function(k){return k.indexOf(KEY+'delcard:')===0||k.indexOf(KEY+'del:')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.reload()};
   var allOpen=false;
   document.getElementById('toggleall').onclick=function(){allOpen=!allOpen;document.querySelectorAll('.card').forEach(function(c){c.classList.toggle('open',allOpen)});this.textContent=allOpen?'Свернуть все':'Развернуть все';document.querySelectorAll('textarea.edit').forEach(fit)};
+  function paintQueueStats(){
+    var now=Date.now(),waits=[];
+    var cards=document.querySelectorAll('section.grp:not([data-g="g_summary"]) .card:not(.gone)');
+    cards.forEach(function(c){
+      var waitAt=+c.dataset.wait;
+      if(waitAt)waits.push(Math.max(0,now-waitAt));
+    });
+    var over=waits.filter(function(ms){return ms>=WAIT_LIMIT_MS}).length;
+    var avg=waits.length?waits.reduce(function(sum,ms){return sum+ms},0)/waits.length:0;
+    document.getElementById('stat').innerHTML='Осталось <b>'+cards.length+'</b> · отправлено сегодня <b>'+sentCount()+'</b>'+
+      (waits.length?' · ждут '+WAIT_LIMIT_MINUTES+' мин и дольше: <b style="color:'+(over?'var(--bad)':'var(--ok)')+'">'+over+'</b> · среднее ожидание <b>'+waitTxt(avg)+'</b>':'');
+  }
   function apply(){
     var total=0,sum=0;
     document.querySelectorAll('section.grp').forEach(function(s){
@@ -416,8 +447,7 @@ window.__main=function(){
     var tcount=0;document.querySelectorAll('section.grp:not([data-g="g_summary"]) .card:not(.gone)').forEach(function(){tcount++});tpn.textContent=tcount;
     if(f==='topics')total=window.__topicsApply()||0;else if(window.__topicsApply)window.__topicsApply();
     nAll.textContent=sum;
-    var left=0;document.querySelectorAll('section.grp:not([data-g="g_summary"]) .card:not(.gone)').forEach(function(){left++});
-    var ws=[];document.querySelectorAll('section.grp:not([data-g="g_summary"]) .card:not(.gone)[data-wait]').forEach(function(c){ws.push(Date.now()-(+c.dataset.wait))});var over=ws.filter(function(x){return x>3*3600e3}).length;var avg=ws.length?ws.reduce(function(a,b){return a+b},0)/ws.length:0;document.getElementById('stat').innerHTML='Осталось <b>'+left+'</b> · отправлено сегодня <b>'+sentCount()+'</b>'+(ws.length?' · ждут дольше 3 ч: <b style="color:'+(over?'var(--bad)':'var(--ok)')+'">'+over+'</b> · среднее ожидание <b>'+waitTxt(avg)+'</b>':'');
+    paintQueueStats();
     if(window.__quickApply)window.__quickApply();
     document.getElementById('empty').classList.toggle('hide',total>0);
     document.querySelectorAll('textarea.edit').forEach(fit);
@@ -430,7 +460,7 @@ window.__main=function(){
   pullSent();setInterval(pullSent,60000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)pullSent()});
   window.addEventListener('focus',pullSent);
-  setInterval(paintWaits,60000);
+  setInterval(function(){paintWaits();paintWaits2();paintQueueStats()},60000);
 };
 (function(){
   var need=5,done=0,t=Date.now();
