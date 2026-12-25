@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Демонстрация журнала сигналов для юриста</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f5f4; color: #162a24; font: 1.05rem/1.6 system-ui, sans-serif; }
+    main { max-width: 46rem; margin: auto; padding: 3rem 1.25rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.07; letter-spacing: -.045em; }
+    details { background: white; border: 1px solid #c9d6d1; border-radius: .75rem; margin: .85rem 0; padding: .8rem 1.1rem; }
+    summary { font-weight: 700; cursor: pointer; }
+    summary:focus-visible { outline: 3px solid #277460; outline-offset: 4px; }
+    dt { font-weight: 650; }
+    dd { margin: 0 0 .65rem; }
+    small { color: #37534a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>От сигнала к решению юриста</h1>
+    <p>Двухминутная демонстрация на условных данных. Откройте блоки по порядку.</p>
+    <details open>
+      <summary>0:00–0:35 · Что заметил бот</summary>
+      <p>В условном журнале новое событие по записи № 0142 от 24 декабря. Статус изменился с «На рассмотрении» на «Добавлен документ».</p>
+      <p><small>Покажите юристу сразу три поля: идентификатор записи, время события и что изменилось.</small></p>
+    </details>
+    <details>
+      <summary>0:35–1:15 · Что сверить в исходной записи</summary>
+      <dl>
+        <dt>Идентификатор</dt><dd>№ 0142 совпадает с номером в журнале.</dd>
+        <dt>Дата документа</dt><dd>24 декабря. Юрист сверяет её с датой события и датой самого документа.</dd>
+        <dt>Доступность</dt><dd>Запись видна, файл в примере закрыт. В карточке фиксируем, что текст документа пока не изучен.</dd>
+      </dl>
+    </details>
+    <details>
+      <summary>1:15–2:00 · Какое решение принимает юрист</summary>
+      <p>Если запись совпала и документ доступен, открыть его и определить, требует ли событие действия. Если файл закрыт, оставить событие в работе и записать, какой документ нужен. Если номер не совпал, исключить сигнал из карточки этого дела.</p>
+      <p><small>Для завершения показа отметьте итог в журнале: «Нужен файл из исходной записи».</small></p>
+    </details>
+  </main>
+</body>
+</html>
