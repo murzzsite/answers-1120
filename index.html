@@ -124,6 +124,7 @@ section[data-g="g_guides"]{--gc:var(--g-guides)}section[data-g="g_sites"],sectio
 .stat{font-size:13px;color:var(--ink2);align-self:center;margin-left:auto;white-space:nowrap}
 .stat b{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:50;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 12px 32px -10px rgba(0,0,0,.5);transition:all .2s;max-width:92vw}
+.toast{flex-wrap:wrap;width:max-content;box-sizing:border-box}.toast #tmsg{overflow-wrap:anywhere;min-width:0;flex:1 1 155px}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 .toast .btn{background:#fff;color:var(--ink);padding:7px 12px;font-size:13px}
 .toast .btn.ok{background:#22a35a;color:#fff}
@@ -221,7 +222,7 @@ window.__main=function(){
   function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
   function sentCount(){return +(ls('sent:'+today())||0)}
   var tt;function toast(msg,okLabel,okFn,undoFn,openUrl){var op=document.getElementById('topen');op.style.display=openUrl?'':'none';if(openUrl)op.href=openUrl;var t=document.getElementById('toast'),ok=document.getElementById('tok'),un=document.getElementById('tundo');document.getElementById('tmsg').textContent=msg;ok.style.display=okLabel?'':'none';if(okLabel)ok.textContent=okLabel;un.style.display=undoFn?'':'none';ok.onclick=function(){t.classList.remove('on');if(okFn)okFn()};un.onclick=function(){t.classList.remove('on');if(undoFn)undoFn()};t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},okLabel?7000:5000)}
-  function markSent(el,cid,nick){ls('delcard:'+cid,'1');syncPost({cid:cid,on:true});el.classList.add('gone');ls('sent:'+today(),String(sentCount()+1));apply();toast('Отмечено как отправленное: '+nick,null,null,function(){ls('delcard:'+cid,null);syncPost({cid:cid,on:false});el.classList.remove('gone');ls('sent:'+today(),String(Math.max(0,sentCount()-1)));apply()})}
+  function markSent(el,cid,nick){if(el.__info.g==='g_summary'||el.classList.contains('gone'))return;ls('delcard:'+cid,'1');syncPost({cid:cid,on:true});el.classList.add('gone');ls('sent:'+today(),String(sentCount()+1));apply();toast('Отмечено как отправленное: '+nick,null,null,function(){ls('delcard:'+cid,null);syncPost({cid:cid,on:false});el.classList.remove('gone');ls('sent:'+today(),String(Math.max(0,sentCount()-1)));apply()})}
   var WAIT_LIMIT_MINUTES=30;
   var WAIT_LIMIT_MS=WAIT_LIMIT_MINUTES*60000;
   function waitTxt(ms){var m=Math.floor(ms/60000);if(m<1)return 'только что';if(m<60)return m+' мин';var h=Math.floor(m/60);if(h<24)return h+' ч'+(m%60?' '+(m%60)+' м':'');var d=Math.floor(h/24);return d+' дн '+(h%24)+' ч'}
@@ -236,6 +237,15 @@ window.__main=function(){
       var waitAt=+c.dataset.wait,el=c.querySelector('.tag.wait');
       if(waitAt&&el)paintWait(el,now-waitAt);
     });
+  }
+  function destination(c){
+    var url=String(c.tg||'').trim();
+    if(/^https:\/\/t\.me\/c\/4477873857\/?(?:[?#].*)?$/i.test(url))
+      return {chat:'',resource:url,label:'Общий список тем',note:'Откройте «Операционку», найдите тему по нику и сверьте последнее сообщение.'};
+    if(/^https:\/\/2gis\.ru\//i.test(url))
+      return {chat:'',resource:url,label:'Карточка компании в 2ГИС',note:'Откройте переписку с клиентом во ВКонтакте. Ссылка на 2ГИС ведёт к карточке компании.'};
+    if(!url)return {chat:'',note:'Найдите переписку по имени или нику и сверьте последнее сообщение.'};
+    return {chat:url};
   }
   function sumCard(m){
     var wrap=mk('div','sum');var lines=m.t.split(String.fromCharCode(10));
@@ -265,14 +275,21 @@ window.__main=function(){
       var cid=g.id+'|'+c.nick+'|'+(c.waitAt||'')+'|'+((c.msgs&&c.msgs[0]&&c.msgs[0].t)||'').length;
       if(ls('delcard:'+cid)==='1')return;
       var el=mk('article','card');el.__info={c:c,g:g.id};el.dataset.cid=cid;el.dataset.s=(c.nick+' '+c.name).toLowerCase();if(c.waitAt)el.dataset.wait=Date.parse(c.waitAt);if(c.hot){el.dataset.hot='1';el.classList.add('hotc')}
+      var dest=destination(c);
       var row=mk('div','nickrow');
       row.appendChild(mk('span','nick',c.nick));
       var cn=mk('button','btn sm ghost','Копировать ник');cn.onclick=function(){copy(c.nick,cn)};row.appendChild(cn);
-      if(c.tg){var ol=mk('a','btn sm lnkb','Открыть чат ↗');ol.href=c.tg;ol.target='_blank';ol.rel='noopener';row.insertBefore(ol,row.firstChild)}
+      if(dest.chat){var ol=mk('a','btn sm lnkb','Открыть чат ↗');ol.href=dest.chat;ol.target='_blank';ol.rel='noopener';row.insertBefore(ol,row.firstChild)}
       var dc=mk('button','btn sm okbtn','✓ Отправила');dc.onclick=function(){markSent(el,cid,c.nick)};row.appendChild(dc);
       var rwb=mk('button','btn sm rwbtn','Ответ не подходит');rwb.onclick=function(){var why=window.prompt('Что не так с ответом? Одной строкой (например: клиент уже написал новое / нужен бот, а не гайд)');if(why===null||!why.trim())return;why=why.trim();var txt='ПЕРЕПИСАТЬ '+c.nick+' | '+why;ls('rw:'+cid,why);copy(txt,rwb);var bn=el.querySelector('.rwbanner');if(!bn){bn=mk('div','rwbanner');el.insertBefore(bn,el.children[1])}bn.textContent='Отправлено на переписывание: '+why+'. Старый ответ клиенту не отправляй.';toast('Текст скопирован. Откроется Telegram: отправь его себе в «Избранное», автоцикл заберёт.',null,null,null,null);setTimeout(function(){window.open('https://t.me/workakkauntt?text='+encodeURIComponent(txt),'_blank')},600)};row.appendChild(rwb);
       var rwWhy=ls('rw:'+cid);
-      el.appendChild(row);
+      if(g.id!=='g_summary'){
+        if(dest.resource){
+          var resource=mk('a','btn sm lnkb',dest.label+' ↗');
+          resource.href=dest.resource;resource.target='_blank';resource.rel='noopener';row.insertBefore(resource,row.firstChild);
+        }
+        el.appendChild(row);
+      }
       if(rwWhy){var rb=mk('div','rwbanner');rb.textContent='Отправлено на переписывание: '+rwWhy+'. Старый ответ клиенту не отправляй.';el.appendChild(rb)}
       if(c.status){var st=mk('p','status');st.innerHTML='<b>Ситуация.</b> '+esc(c.status);el.appendChild(st)}
       if(c.links&&c.links.length){var lr=mk('div','links');c.links.forEach(function(k){var a2=mk('a','lnk',k.l+' ↗');a2.href=k.u;a2.target='_blank';a2.rel='noopener';lr.appendChild(a2);var cb=mk('button','btn sm ghost','Копировать ссылку');cb.onclick=function(){copy(k.u,cb)};lr.appendChild(cb)});el.appendChild(lr)}
@@ -315,7 +332,7 @@ window.__main=function(){
         var det=mk('details','more');det.appendChild(mk('summary',null,'Подробнее для себя (необязательно)'));
         ['internalnote','status','links','seen','checks','ov','rwbanner'].forEach(function(k){[].slice.call(el.querySelectorAll(':scope > .'+k)).forEach(function(x){if(k!=='rwbanner')det.appendChild(x)})});
         var rr=mk('div','morebtns');rr.appendChild(cn);rr.appendChild(rwb);det.appendChild(rr);
-        var hint=mk('p','hintline','Как отправить: откройте чат ↗, нажмите «Копировать», вставьте в чат клиента, потом нажмите «✓ Отправила».');
+        var hint=mk('p','hintline',(dest.note||'Сверьте адресата и последнее сообщение в чате.')+' Нажмите «✓ Отправила» после отправки ответа.');
         var firstMsg=el.querySelector(':scope > .msg');if(firstMsg)el.insertBefore(hint,firstMsg);
         el.appendChild(det);
       }
@@ -325,6 +342,8 @@ window.__main=function(){
       var nm=(c.name||'').replace(/^❗\s*/,'');
       var ms=(c.msgs||[]).length;
       if(g.id==='g_boss')meta.appendChild(mk('span','tag b','руководителю'));
+      if(g.id==='g_summary')meta.appendChild(mk('span','tag g','Для менеджера'));
+      else if(!dest.chat&&body.querySelector('textarea.edit'))meta.appendChild(mk('span','tag pending','Найдите чат по имени'));
       if(c.stage)meta.appendChild(mk('span','tag g',c.stage));
       var hasAnswer=!!body.querySelector('textarea.edit');
       if(g.id!=='g_summary'&&hasAnswer)meta.appendChild(mk('span','tag','✉ '+sendList.length));
@@ -334,8 +353,8 @@ window.__main=function(){
       if(c.hot)meta.insertBefore(mk('span','tag hotl','🔥 горячий'),meta.firstChild);
       meta.appendChild(mk('span','nm',nm));head.appendChild(meta);
       var cr=mk('div','cright');
-      if(g.id!=='g_summary'&&hasAnswer){var qb=mk('button','btn qc','Копировать');qb.onclick=function(e){e.stopPropagation();var t=body.querySelector('textarea.edit');if(t){copy(t.value,qb);toast('Скопировано. Отправили клиенту?','✓ Отправила',function(){markSent(el,cid,c.nick)},null,c.tg)}};cr.appendChild(qb)}
-      if(c.tg){var hl=mk('a','btn sm lnkb sq','↗');hl.href=c.tg;hl.target='_blank';hl.rel='noopener';hl.title='Открыть чат клиента';hl.onclick=function(e){e.stopPropagation()};cr.insertBefore(hl,cr.firstChild)}
+      if(g.id!=='g_summary'&&hasAnswer){var qb=mk('button','btn qc','Копировать');qb.onclick=function(e){e.stopPropagation();var t=body.querySelector('textarea.edit');if(t){copy(t.value,qb);toast('Адресат '+c.nick+'. Ответ отправлен?','✓ Отправила',function(){markSent(el,cid,c.nick)},null,dest.chat)}};cr.appendChild(qb)}
+      if(dest.chat){var hl=mk('a','btn sm lnkb sq','↗');hl.href=dest.chat;hl.target='_blank';hl.rel='noopener';hl.title='Открыть чат клиента';hl.onclick=function(e){e.stopPropagation()};cr.insertBefore(hl,cr.firstChild)}
       cr.appendChild(mk('span','chev'));head.appendChild(cr);
       head.onclick=function(){el.classList.toggle('open');if(el.classList.contains('open'))body.querySelectorAll('textarea.edit').forEach(fit)};
       el.appendChild(head);el.appendChild(body);
@@ -391,7 +410,7 @@ window.__main=function(){
       var grp=mk('div','tgrp');var gh=mk('div','tgh');gh.appendChild(mk('span','bar'));gh.appendChild(mk('h2',null,by[tp].length+' '+plural(by[tp].length)+': '+tp));grp.appendChild(gh);
       by[tp].sort(function(a,b){var ha=a.dataset.hot?0:1,hb=b.dataset.hot?0:1;if(ha!==hb)return ha-hb;return (+a.dataset.wait||9e15)-(+b.dataset.wait||9e15)});
       by[tp].forEach(function(el){
-        var inf=el.__info,c=inf.c;
+        var inf=el.__info,c=inf.c,dest=destination(c);
         var row=mk('div','trow'+(c.hot?' hotc':''));
         var tl=mk('div','tl');var tn=mk('div','tn');
         if(c.hot)tn.appendChild(mk('span','tag hotl','🔥'));
@@ -399,9 +418,10 @@ window.__main=function(){
         if(c.waitAt){var w=mk('span','tag wait','…');w.dataset.wait=Date.parse(c.waitAt);tn.appendChild(w)}
         tl.appendChild(tn);tl.appendChild(mk('span','tt',(c.name||'').replace(/^❗\s*/,'')));row.appendChild(tl);
         var tr=mk('div','tr');
-        if(c.tg){var hl=mk('a','btn sm lnkb sq','↗');hl.href=c.tg;hl.target='_blank';hl.rel='noopener';hl.title='Открыть чат клиента';tr.appendChild(hl)}
+        if(dest.chat){var hl=mk('a','btn sm lnkb sq','↗');hl.href=dest.chat;hl.target='_blank';hl.rel='noopener';hl.title='Открыть чат клиента';tr.appendChild(hl)}
         var ta=el.querySelector('textarea.edit');
-        if(ta){var cb=mk('button','btn qc','Копировать');cb.onclick=function(){copy(ta.value,cb);toast('Скопировано. Отправили клиенту?','✓ Отправила',function(){markSent(el,el.dataset.cid,c.nick)},null,c.tg)};tr.appendChild(cb)}
+        if(ta&&!dest.chat)tl.appendChild(mk('span','tt','Найдите чат по имени'));
+        if(ta){var cb=mk('button','btn qc','Копировать');cb.onclick=function(){copy(ta.value,cb);toast('Адресат '+c.nick+'. Ответ отправлен?','✓ Отправила',function(){markSent(el,el.dataset.cid,c.nick)},null,dest.chat)};tr.appendChild(cb)}
         if(!ta){var state=emptyState(c);row.appendChild(mk('div','tstate',state.label+' · '+state.detail));}
         row.appendChild(tr);grp.appendChild(row)});
       tsec.appendChild(grp)});
@@ -430,7 +450,7 @@ window.__main=function(){
     });
     var over=waits.filter(function(ms){return ms>=WAIT_LIMIT_MS}).length;
     var avg=waits.length?waits.reduce(function(sum,ms){return sum+ms},0)/waits.length:0;
-    document.getElementById('stat').innerHTML='Осталось <b>'+cards.length+'</b> · отправлено сегодня <b>'+sentCount()+'</b>'+
+    document.getElementById('stat').innerHTML='Осталось <b>'+cards.length+'</b> · отмечено на этом устройстве сегодня <b>'+sentCount()+'</b>'+
       (waits.length?' · ждут '+WAIT_LIMIT_MINUTES+' мин и дольше: <b style="color:'+(over?'var(--bad)':'var(--ok)')+'">'+over+'</b> · среднее ожидание <b>'+waitTxt(avg)+'</b>':'');
   }
   function apply(){
@@ -472,6 +492,7 @@ window.__main=function(){
     var box=document.getElementById('status');if(!box)return;
     var S=window.STATUS||{};var now=Date.now();
     function one(name,x){
+      if(x&&x.ok===null&&x.lastConfirmedAt)return '<span class="dot bad"><i></i>'+name+' · последняя проверка '+fmt(x.lastConfirmedAt)+'</span>';
       if(!x||!x.at)return '<span class="dot"><i></i>'+name+': не проверялось</span>';
       var age=(now-new Date(x.at).getTime())/3600000;
       if(!x.ok)return '<span class="dot bad"><i></i>'+name+': вход сброшен, войдите</span>';
