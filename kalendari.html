@@ -29,7 +29,7 @@ article p{margin:4px 0 0;font-size:15px;color:#4f4942}
 article span{color:#645b51}
 .actions{justify-content:end;flex-wrap:wrap;column-gap:17px}
 .actions a{padding:11px 1px;font-size:15px}
-.open{font-weight:600}
+.folder{display:inline-block;font-size:15px;line-height:1.55;padding:7px 0 3px}.open{font-weight:600}
 .copy{min-width:161px;color:white;background:var(--accent);border:0;font-size:15px}
 .copy:hover{background:#1b2b7c}.copy[data-copied]{background:#215941}
 .manual{grid-column:1/-1;width:100%;margin:0}
@@ -41,11 +41,11 @@ footer{padding-top:26px}
 </style></head>
 <body id="top"><header><nav><a href="./">← К карточкам</a><span>47 проектов · 564 поста</span></nav>
 <h1>Календари публикаций</h1>
-<p>У каждого проекта по 12 постов. В календаре можно скачать картинки и скопировать подписи. Для печати откройте PDF, для редактирования выберите «Тексты».</p>
+<p>У каждого проекта по 12 постов. В календаре можно скачать картинки и скопировать подписи. Кнопка «PDF» открывает календарь для печати. Чтобы найти 14 полных комплектов, введите в поиске «папка». Под названием проекта появится ссылка «Папка материалов».</p>
 <p class="note">Сначала проверьте переписку и последние отправки. Кнопка копирует ссылку только на календарь выбранного проекта. Эту общую страницу оставьте внутри команды.</p></header>
 <main><section id="searchBox" aria-label="Поиск по календарям" hidden>
 <label for="query">Проект, услуга или адрес сайта</label>
-<div class="tools"><input type="search" id="query" placeholder="Например, ремонт" autocomplete="off"><button type="button" id="reset">Сбросить</button></div>
+<div class="tools"><input type="search" id="query" placeholder="Например, ремонт или папка" autocomplete="off"><button type="button" id="reset">Сбросить</button></div>
 <p role="status" id="count"></p></section>
 <article aria-labelledby="n1">
 <div><h2 id="n1">Алатырь</h2><p>Кухни и шкафы на заказ · <span>мебель-алатырь.рф</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
@@ -58,12 +58,12 @@ footer{padding-top:26px}
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Александр Бажанов" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n3">
-<div><h2 id="n3">Александр Гилёв</h2><p>Новостройки Санкт-Петербурга · <span>minaev-home.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
+<div><h2 id="n3">Александр Гилёв</h2><p>Новостройки Санкт-Петербурга · <span>minaev-home.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p><a class="folder" href="https://minaev-home.ru/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 20 стр.</a></div>
 <div class="actions"><a class="open" href="https://minaev-home.ru/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://minaev-home.ru/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://minaev-home.ru/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Александр Гилёв" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n4">
-<div><h2 id="n4">Алла Алексеевна Иванова</h2><p>Консультация психолога · <span>murzzsite.github.io/alla-sinhro</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
+<div><h2 id="n4">Алла Алексеевна Иванова</h2><p>Консультация психолога · <span>murzzsite.github.io/alla-sinhro</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p><a class="folder" href="https://murzzsite.github.io/alla-sinhro/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 21 стр.</a></div>
 <div class="actions"><a class="open" href="https://murzzsite.github.io/alla-sinhro/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://murzzsite.github.io/alla-sinhro/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://murzzsite.github.io/alla-sinhro/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Алла Алексеевна Иванова" hidden>Копировать ссылку</button></div>
 </article>
@@ -83,7 +83,7 @@ footer{padding-top:26px}
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Владимир Куфтяк" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n8">
-<div><h2 id="n8">ГК Креатив</h2><p>Корпоративный мерч · <span>merch.c-g.su</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
+<div><h2 id="n8">ГК Креатив</h2><p>Корпоративный мерч · <span>merch.c-g.su</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p><a class="folder" href="https://merch.c-g.su/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 23 стр.</a></div>
 <div class="actions"><a class="open" href="https://merch.c-g.su/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://merch.c-g.su/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://merch.c-g.su/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · ГК Креатив" hidden>Копировать ссылку</button></div>
 </article>
@@ -98,7 +98,7 @@ footer{padding-top:26px}
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Евгений Муслимов" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n11">
-<div><h2 id="n11">Евгения · Лунный расклад Таро</h2><p>Консультации по Таро · <span>nirmalashakti.ru</span></p><p class="numbers">Новые подписи &nbsp; 1–12</p></div>
+<div><h2 id="n11">Евгения · Лунный расклад Таро</h2><p>Консультации по Таро · <span>nirmalashakti.ru</span></p><p class="numbers">Новые подписи &nbsp; 1–12</p><a class="folder" href="https://nirmalashakti.ru/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 24 стр.</a></div>
 <div class="actions"><a class="open" href="https://nirmalashakti.ru/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://nirmalashakti.ru/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://nirmalashakti.ru/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Евгения · Лунный расклад Таро" hidden>Копировать ссылку</button></div>
 </article>
@@ -108,7 +108,7 @@ footer{padding-top:26px}
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Елена Абрамова" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n13">
-<div><h2 id="n13">Елена Ковалёва</h2><p>Раздел имущества · <span>kovaleva-yurist.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
+<div><h2 id="n13">Елена Ковалёва</h2><p>Раздел имущества · <span>kovaleva-yurist.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p><a class="folder" href="https://kovaleva-yurist.ru/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 16 стр.</a></div>
 <div class="actions"><a class="open" href="https://kovaleva-yurist.ru/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://kovaleva-yurist.ru/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://kovaleva-yurist.ru/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Елена Ковалёва" hidden>Копировать ссылку</button></div>
 </article>
@@ -118,7 +118,7 @@ footer{padding-top:26px}
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Живой пар" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n15">
-<div><h2 id="n15">Квадрат Уюта 161</h2><p>Ремонт квартиры · <span>cvadrat-uyuta161.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
+<div><h2 id="n15">Квадрат Уюта 161</h2><p>Ремонт квартиры · <span>cvadrat-uyuta161.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p><a class="folder" href="https://cvadrat-uyuta161.ru/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 22 стр.</a></div>
 <div class="actions"><a class="open" href="https://cvadrat-uyuta161.ru/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://cvadrat-uyuta161.ru/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://cvadrat-uyuta161.ru/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Квадрат Уюта 161" hidden>Копировать ссылку</button></div>
 </article>
@@ -128,7 +128,7 @@ footer{padding-top:26px}
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Константин Кульков" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n17">
-<div><h2 id="n17">Культура пространства</h2><p>Встроенная мебель · <span>murzzsite.github.io/pavlov-mebel</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
+<div><h2 id="n17">Культура пространства</h2><p>Встроенная мебель · <span>murzzsite.github.io/pavlov-mebel</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p><a class="folder" href="https://murzzsite.github.io/pavlov-mebel/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 38 стр.</a></div>
 <div class="actions"><a class="open" href="https://murzzsite.github.io/pavlov-mebel/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://murzzsite.github.io/pavlov-mebel/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://murzzsite.github.io/pavlov-mebel/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Культура пространства" hidden>Копировать ссылку</button></div>
 </article>
@@ -158,7 +158,7 @@ footer{padding-top:26px}
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Мастерская Мантула" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n23">
-<div><h2 id="n23">Новостройки Крыма с Юлией</h2><p>Подбор новостройки · <span>новостройкиподключ.рф</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
+<div><h2 id="n23">Новостройки Крыма с Юлией</h2><p>Подбор новостройки · <span>новостройкиподключ.рф</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p><a class="folder" href="https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 24 стр.</a></div>
 <div class="actions"><a class="open" href="https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Новостройки Крыма с Юлией" hidden>Копировать ссылку</button></div>
 </article>
@@ -168,7 +168,7 @@ footer{padding-top:26px}
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Ольга Антонова" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n25">
-<div><h2 id="n25">Ольга Лизогуб</h2><p>Диагностика маркетинга · <span>ollizogub.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
+<div><h2 id="n25">Ольга Лизогуб</h2><p>Диагностика маркетинга · <span>ollizogub.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p><a class="folder" href="https://ollizogub.ru/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 22 стр.</a></div>
 <div class="actions"><a class="open" href="https://ollizogub.ru/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://ollizogub.ru/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://ollizogub.ru/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Ольга Лизогуб" hidden>Копировать ссылку</button></div>
 </article>
@@ -213,7 +213,7 @@ footer{padding-top:26px}
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Телятьево и Бараново" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n34">
-<div><h2 id="n34">Тёплый дом</h2><p>Инженерные системы частного дома · <span>tdom78.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
+<div><h2 id="n34">Тёплый дом</h2><p>Инженерные системы частного дома · <span>tdom78.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p><a class="folder" href="https://tdom78.ru/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 22 стр.</a></div>
 <div class="actions"><a class="open" href="https://tdom78.ru/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://tdom78.ru/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://tdom78.ru/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Тёплый дом" hidden>Копировать ссылку</button></div>
 </article>
@@ -223,12 +223,12 @@ footer{padding-top:26px}
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Эксклюзив Строй" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n36">
-<div><h2 id="n36">Юлия Белослудцева</h2><p>Подбор новостройки · <span>juliabroker.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
+<div><h2 id="n36">Юлия Белослудцева</h2><p>Подбор новостройки · <span>juliabroker.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p><a class="folder" href="https://juliabroker.ru/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 22 стр.</a></div>
 <div class="actions"><a class="open" href="https://juliabroker.ru/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://juliabroker.ru/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://juliabroker.ru/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Юлия Белослудцева" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n37">
-<div><h2 id="n37">Ani Development</h2><p>Недвижимость Пхукета · <span>murzzsite.github.io/ani-phuket-invest</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
+<div><h2 id="n37">Ani Development</h2><p>Недвижимость Пхукета · <span>murzzsite.github.io/ani-phuket-invest</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p><a class="folder" href="https://murzzsite.github.io/ani-phuket-invest/paket/media/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 41 стр.</a></div>
 <div class="actions"><a class="open" href="https://murzzsite.github.io/ani-phuket-invest/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://murzzsite.github.io/ani-phuket-invest/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://murzzsite.github.io/ani-phuket-invest/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Ani Development" hidden>Копировать ссылку</button></div>
 </article>
@@ -258,12 +258,12 @@ footer{padding-top:26px}
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · internet37" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n43">
-<div><h2 id="n43">ISN Consult Group</h2><p>Консультация по запросу банка · <span>115fz.isn-consult-group.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p></div>
+<div><h2 id="n43">ISN Consult Group</h2><p>Консультация по запросу банка · <span>115fz.isn-consult-group.ru</span></p><p class="numbers">Новые подписи &nbsp; 3, 7, 10</p><a class="folder" href="https://115fz.isn-consult-group.ru/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 21 стр.</a></div>
 <div class="actions"><a class="open" href="https://115fz.isn-consult-group.ru/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://115fz.isn-consult-group.ru/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://115fz.isn-consult-group.ru/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · ISN Consult Group" hidden>Копировать ссылку</button></div>
 </article>
 <article aria-labelledby="n44">
-<div><h2 id="n44">Kievo · Корпоративы</h2><p>Выездное событие · <span>79event.ru</span></p><p class="numbers">Новые подписи &nbsp; 3</p></div>
+<div><h2 id="n44">Kievo · Корпоративы</h2><p>Выездное событие · <span>79event.ru</span></p><p class="numbers">Новые подписи &nbsp; 3</p><a class="folder" href="https://79event.ru/paket/papka.pdf" target="_blank" rel="noopener noreferrer">Папка материалов · PDF, 17 стр.</a></div>
 <div class="actions"><a class="open" href="https://79event.ru/paket/start31/" target="_blank" rel="noopener noreferrer">Календарь ↗</a><a href="https://79event.ru/paket/start31/materials.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://79event.ru/paket/start31/posts.txt" target="_blank" rel="noopener noreferrer">Тексты</a>
 <button class="copy" type="button" aria-label="Скопировать ссылку на календарь · Kievo · Корпоративы" hidden>Копировать ссылку</button></div>
 </article>
@@ -289,7 +289,7 @@ footer{padding-top:26px}
 const byId=id=>document.getElementById(id);
 const query=byId('query');
 const clean=s=>s.toLowerCase().replace(/ё/g,'е').replace(/https?:[/][/]/g,'').replace(/[^a-zа-я0-9]/g,'');
-const rows=Array.from(document.querySelectorAll('article'),row=>({row,key:clean(row.firstElementChild.textContent+' '+row.querySelector('a').href)}));
+const rows=Array.from(document.querySelectorAll('article'),row=>({row,key:clean(row.firstElementChild.textContent+' '+row.querySelector('a.open').href)}));
 function filter(){
  const terms=query.value.trim().split(/\s+/).map(clean).filter(Boolean);
  let count=0;
